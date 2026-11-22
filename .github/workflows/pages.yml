@@ -23,6 +23,10 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Install Python site dependencies
+        run: python3 -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Rebuild all HTML pages from shared templates
+        run: python3 build.py
       - name: Build website at custom-domain root
         run: python3 scripts/build_pages_preview.py
       - name: Configure GitHub Pages

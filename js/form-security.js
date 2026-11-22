@@ -2731,38 +2731,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
             /* ===============================================
-               GA4 LEAD EVENT
+               GTM LEAD EVENT: a successful Web3Forms response
+               (requires a GTM custom event tag/trigger).
             =============================================== */
 
-            if (
-              typeof window.gtag ===
-              'function'
-            ) {
-
-              window.gtag(
-
-                'event',
-
-                'generate_lead',
-
-                {
-
-                  send_to:
-                    'G-K1S5V5LRN8',
-
-                  form_name:
-                    form.dataset.formName ||
-                    'website_form',
-
-                  form_location:
-                    form.dataset.formLocation ||
-                    window.location.pathname
-
-                }
-
-              );
-
-            }
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'generate_lead',
+              form_name: form.dataset.formName || 'website_form',
+              form_location: form.dataset.formLocation || window.location.pathname
+            });
 
 
 

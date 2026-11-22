@@ -3,8 +3,8 @@
   'use strict';
   document.querySelectorAll('[data-current-year]').forEach(element => { element.textContent = String(new Date().getFullYear()); });
 
-  // No analytics scripts are installed. Store the visitor's optional-cookie decision only.
-  const consentKey = 'wiltshire_tutoring_cookie_choice_v1';
+  // Store the visitor's optional analytics preference and update Google consent mode.
+  const consentKey = 'wiltshire_tutoring_cookie_choice_v2';
   const banner = document.getElementById('cookie-banner');
   const setBanner = (visible) => {
     if (!banner) return;
@@ -17,6 +17,14 @@
     const button = document.getElementById(`cookie-${choice}`);
     button?.addEventListener('click', () => {
       try { window.localStorage.setItem(consentKey, choice); } catch (_) { /* Storage might be blocked. */ }
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', {
+          analytics_storage: choice === 'accept' ? 'granted' : 'denied',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied'
+        });
+      }
       setBanner(false);
     });
   });
