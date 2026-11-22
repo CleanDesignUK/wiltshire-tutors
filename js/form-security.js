@@ -2742,6 +2742,16 @@ document.addEventListener('DOMContentLoaded', function () {
               form_location: form.dataset.formLocation || window.location.pathname
             });
 
+            // Send the event directly to the Wiltshire GA4 stream after opt-in.
+            // Do not create a duplicate GA4 generate_lead tag for this event in GTM.
+            if (window.wiltshireAnalyticsStarted && typeof window.gtag === 'function') {
+              window.gtag('event', 'generate_lead', {
+                send_to: 'G-9T69PTSKWE',
+                form_name: form.dataset.formName || 'website_form',
+                form_location: form.dataset.formLocation || window.location.pathname
+              });
+            }
+
 
 
             /* ===============================================

@@ -25,6 +25,9 @@
           ad_personalization: 'denied'
         });
       }
+      if (choice === 'accept' && typeof window.enableWiltshireAnalytics === 'function') {
+        window.enableWiltshireAnalytics();
+      }
       setBanner(false);
     });
   });

@@ -52,8 +52,10 @@ for sample in ("index.html", "subjects/physics.html", "exams/ucat.html"):
     assert 'content="noindex, nofollow"' not in html, f"Preview noindex remains: {sample}"
     assert html.count("gtm.js?id=GTM-M4XLMHQ6") == 1, f"Google Tag Manager missing or duplicated: {sample}"
     assert "wiltshire_tutoring_cookie_choice_v2" in html, f"Consent preference missing: {sample}"
+    assert "gtag/js?id=G-9T69PTSKWE" in html, f"Wiltshire GA4 measurement ID missing: {sample}"
 for page in pages:
     assert page.read_text(encoding="utf-8").count("gtm.js?id=GTM-M4XLMHQ6") == 1, f"Missing GTM on {page.name}"
+    assert page.read_text(encoding="utf-8").count("gtag/js?id=G-9T69PTSKWE") == 1, f"Missing or duplicate GA4 setup on {page.name}"
 assert 'url("/assets/icons/' in (OUTPUT / "css/icons.css").read_text(encoding="utf-8")
 assert "Allow: /" in (OUTPUT / "robots.txt").read_text(encoding="utf-8")
 assert DOMAIN in (OUTPUT / "sitemap.xml").read_text(encoding="utf-8")

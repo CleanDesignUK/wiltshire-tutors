@@ -18,6 +18,22 @@
       }
     } catch (_) { /* Browser storage might be unavailable. */ }
     gtag('js', new Date());
+    // GA4 is loaded once, only after analytics cookie consent.
+    // GTM-M4XLMHQ6 remains installed for future tag management.
+    window.enableWiltshireAnalytics = function () {
+      if (window.wiltshireAnalyticsStarted) return;
+      window.wiltshireAnalyticsStarted = true;
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-9T69PTSKWE';
+      document.head.appendChild(script);
+      gtag('config', 'G-9T69PTSKWE');
+    };
+    try {
+      if (localStorage.getItem('wiltshire_tutoring_cookie_choice_v2') === 'accept') {
+        window.enableWiltshireAnalytics();
+      }
+    } catch (_) { /* Browser storage might be unavailable. */ }
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M4XLMHQ6"></script>
   <!-- End Google Tag Manager -->
