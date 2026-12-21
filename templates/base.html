@@ -18,24 +18,31 @@
       }
     } catch (_) { /* Browser storage might be unavailable. */ }
     gtag('js', new Date());
-    // GA4 is loaded once, only after analytics cookie consent.
-    // GTM-M4XLMHQ6 remains installed for future tag management.
+    // Use the published Google tag in GTM once, with direct GA only on load failure.
     window.enableWiltshireAnalytics = function () {
       if (window.wiltshireAnalyticsStarted) return;
       window.wiltshireAnalyticsStarted = true;
-      var script = document.createElement('script');
-      script.async = true;
-      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-9T69PTSKWE';
-      document.head.appendChild(script);
-      gtag('config', 'G-9T69PTSKWE');
+      dataLayer.push({'gtm.start': Date.now(),event:'gtm.js'});
+      const container = document.createElement('script');
+      container.src='https://www.googletagmanager.com/gtm.js?id=GTM-M4XLMHQ6';
+      container.onerror = function () {
+        const fallback = document.createElement('script');
+        fallback.src='https://www.googletagmanager.com/gtag/js?id=G-9T69PTSKWE';
+        gtag('config','G-9T69PTSKWE');
+        document.head.appendChild(fallback);
+      };
+      document.head.appendChild(container);
     };
     try {
-      if (localStorage.getItem('wiltshire_tutoring_cookie_choice_v2') === 'accept') {
-        window.enableWiltshireAnalytics();
-      }
-    } catch (_) { /* Browser storage might be unavailable. */ }
+      if (localStorage.getItem('wiltshire_tutoring_cookie_choice_v2') === 'accept') window.enableWiltshireAnalytics();
+    } catch (_) {}
+    document.addEventListener('click',function(e){
+      const link=e.target.closest('a');
+      if (!link || !window.wiltshireAnalyticsStarted) return;
+      if(link.hostname==='wa.me') gtag('event','whatsapp_click');
+      else if(link.hash==='#home-enquiry'||link.pathname==='/contact.html') gtag('event','enquiry_click');
+    });
   </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M4XLMHQ6"></script>
   <!-- End Google Tag Manager -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -63,15 +70,14 @@
   <link rel="icon" href="/assets/images/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="/assets/images/favicon-180.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,500,0,1;9..144,600,0,1;9..144,700,0,1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="/css/icons.css">
   <link rel="stylesheet" href="/css/global.css">
   <link rel="stylesheet" href="/css/pages.css">
   <script type="application/ld+json">{{ schema|tojson }}</script>
   {% if faq_schema %}<script type="application/ld+json">{{ faq_schema|tojson }}</script>{% endif %}
+  <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/wiltshire.css">
 </head>
 <body class="page-{{ page_type }}">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -88,3 +94,4 @@
   <script defer src="/js/form-security.js"></script>
 </body>
 </html>
+
