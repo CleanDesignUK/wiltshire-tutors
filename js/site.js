@@ -66,9 +66,11 @@
 
   // Prefill a subject/tutor from links without bypassing the shared security handler.
   const params = new URLSearchParams(window.location.search);
-  const context = params.get('subject') || params.get('tutor');
-  if (context) document.querySelectorAll('.nwt-secure-form textarea[name="message"]').forEach(field => {
-    if (!field.value.trim()) field.value = `I would like information about ${context} tutoring for my child. `;
+  const tutor = params.get('tutor');
+  const subject = params.get('subject');
+  if (tutor || subject) document.querySelectorAll('.nwt-secure-form[data-form-type="tutoring"] textarea[name="message"]').forEach(field => {
+    const request = tutor ? 'Is ' + tutor + ' available for online tuition' : 'Could you suggest an online tutor';
+    if (!field.value.trim()) field.value = request + (subject ? ' (' + subject + ')' : '') + '? ';
   });
 
   // Filterable optional directory; each card is one accessible, fully clickable link.

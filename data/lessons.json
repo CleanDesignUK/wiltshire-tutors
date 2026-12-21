@@ -1,0 +1,732 @@
+{
+  "swindon": {
+    "title": "Online tutors in Swindon for Maths, English and Science",
+    "lead": "Looking for a tutor in Swindon? Bring a Year 6 reading question, a GCSE mock or an A-level problem to a private online lesson. We match the tutor to the subject and year group.",
+    "question": "Maths or English first when both grades have slipped?",
+    "answer": "Look at where marks disappeared. If your child can solve an equation once you read the question aloud, ask them to underline the quantities and describe the relationship. If they can explain the task but cannot rearrange the equation, start with algebra.",
+    "task": "For English, choose a paragraph from a mock. Ask your child to point to the exact words that support their interpretation. If they can explain it out loud but their answer stops at a quotation, ask for a lesson on turning that explanation into a sentence. Give each subject its own hour.",
+    "staff": [
+      "Lucy",
+      "Martin"
+    ],
+    "related": [
+      "maths",
+      "english",
+      "gcse",
+      "physics",
+      "ks3",
+      "primary"
+    ],
+    "url": "https://www.swindon-academy.org/secondary/students/exam-information",
+    "label": "Swindon Academy exam information",
+    "second": [
+      "Planning around Swindon mocks",
+      "Use the timetable issued by your own school. Swindon Academy publishes exam information for its pupils below. Work back from the first paper, leaving one lesson to revisit earlier mistakes. If the timetable says Combined Science, include the tier and awarding body so we can choose the right questions."
+    ]
+  },
+  "salisbury": {
+    "title": "Online tutors in Salisbury for 11+, GCSE and A-level",
+    "lead": "We help Salisbury families decide what to practise for grammar school entry, build Maths and English skills and prepare for GCSEs from home.",
+    "question": "Which 11+ papers should we practise?",
+    "answer": "South Wilts Grammar School lists Maths, English and verbal reasoning using GL Assessment. Start with the familiarisation material linked by the school. For another school, check its own admissions page before buying any books.",
+    "task": "Try five questions without a timer. Talk through the unfamiliar instructions, then try five fresh questions of the same type. If accuracy improves, practise the format. If the same arithmetic mistake returns, work on that skill before adding time pressure.",
+    "staff": [
+      "Madeleine",
+      "Georgia"
+    ],
+    "related": [
+      "11-plus",
+      "primary",
+      "english",
+      "maths",
+      "gcse",
+      "a-level"
+    ],
+    "url": "https://www.swgs.wilts.sch.uk/the-11-plus-process/",
+    "label": "South Wilts Grammar School 11+ process",
+    "second": [
+      "Is 11+ tuition the same as SATs support?",
+      "There is overlap in reading and arithmetic, but verbal reasoning may be new. Tell us which school you are considering and your child’s year group. School test registration and an application for a place are separate steps for the family."
+    ]
+  },
+  "trowbridge": {
+    "title": "Online tutors in Trowbridge for GCSE Maths and English",
+    "lead": "For a first GCSE sitting or a resit, we help Trowbridge students use their last marked paper to decide what to work on next.",
+    "question": "What should a resit student bring?",
+    "answer": "Confirm the qualification with your school or college. GCSE English Language and Functional Skills English have different tasks. Wiltshire College & University Centre lists its English and Maths courses below. Let us know your route and the date you are working towards.",
+    "task": "Pick a question you left blank and one you attempted. Try the first without a timer. Then explain the first step of the second. This separates a pacing problem from a gap in the underlying method.",
+    "staff": [
+      "Wahida",
+      "Shihab"
+    ],
+    "related": [
+      "english",
+      "maths",
+      "gcse",
+      "business"
+    ],
+    "url": "https://www.wiltshire.ac.uk/subject-area/english-and-maths-2/",
+    "label": "Wiltshire College English and Maths courses",
+    "second": null
+  },
+  "chippenham": {
+    "title": "Online tutors in Chippenham from GCSE to A-level",
+    "lead": "Get help with Maths, Further Maths and Physics from home in Chippenham, including the jump from Year 11 to sixth form.",
+    "question": "Would a summer of past papers help before Year 12?",
+    "answer": "Start by checking algebra. Can you factorise a quadratic, rearrange a formula with a fraction and sketch the graph of a straight line without notes? These skills also matter when a Physics question asks for a gradient or an unknown quantity.",
+    "task": "If you are considering Hardenhuish, watch its subject information videos with a list of questions. Check the maths content, assessment style and any entry grades with the school. Bring one unfamiliar example to discuss with your tutor.",
+    "staff": [
+      "Grace",
+      "Jordan"
+    ],
+    "related": [
+      "a-level",
+      "maths",
+      "further-maths",
+      "physics",
+      "gcse"
+    ],
+    "url": "https://www.hardenhuish.wilts.sch.uk/sixth-form",
+    "label": "Hardenhuish sixth form and subject videos",
+    "second": null
+  },
+  "devizes": {
+    "title": "Online tutors in Devizes for GCSEs and sixth form",
+    "lead": "Use mock feedback to plan GCSE revision or prepare for the subjects you want to study after Year 11. Lessons are one-to-one and online.",
+    "question": "Which mock result should we act on first?",
+    "answer": "Look up the entry requirements for the courses you want. Devizes School publishes subject requirements separately. A strong overall result can hide a gap in a subject you need for your preferred course.",
+    "task": "Write down the required grade, current working grade and one repeated error for each subject. If the gap in Chemistry is mainly ratios, work on a balanced equation and mole calculation before trying another whole paper.",
+    "staff": [
+      "Usman",
+      "Grace"
+    ],
+    "related": [
+      "chemistry",
+      "biology",
+      "maths",
+      "gcse",
+      "a-level"
+    ],
+    "url": "https://www.devizesschool.co.uk/sixth-form/courses-entry-requirements",
+    "label": "Devizes School subject entry requirements",
+    "second": null
+  },
+  "melksham": {
+    "title": "Online tutors in Melksham for KS3 and GCSE",
+    "lead": "Plan the move into Year 10 with individual lessons in Maths, English and Science for students in Melksham and Bowerhill.",
+    "question": "How do we choose between general Science and a subject specialist?",
+    "answer": "Check the course title on your school paperwork. Melksham Oak lists its Key Stage 4 courses below. A student on Combined Science might need a single Physics topic or support across all three sciences.",
+    "task": "Sort mistakes from a recent assessment into recalling facts, applying ideas and using numbers. If graph scales cause trouble across subjects, one session on reading graphs can be more useful than three separate topic recaps.",
+    "staff": [
+      "Martin",
+      "Elizabeth"
+    ],
+    "related": [
+      "ks3",
+      "gcse",
+      "physics",
+      "chemistry",
+      "biology"
+    ],
+    "url": "https://www.melkshamoak.wilts.sch.uk/learning-education/curriculum/key-stage-4-courses",
+    "label": "Melksham Oak Key Stage 4 courses",
+    "second": null
+  },
+  "marlborough": {
+    "title": "Online tutors in Marlborough for GCSE and A-level",
+    "lead": "Arrange a one-to-one lesson in essay writing, Maths or Science around your school timetable in Marlborough or Pewsey.",
+    "question": "What changes when a GCSE student starts an essay subject at A-level?",
+    "answer": "A GCSE answer may describe an event accurately. At sixth form, a question about its importance also needs a comparison with another cause and a judgement about the evidence.",
+    "task": "Choose a paragraph from a History essay. Add one sentence explaining why your factor mattered more than a rival explanation at that particular time. Check your intended courses with your sixth form. St John’s local information is linked below.",
+    "staff": [
+      "May",
+      "Wahida"
+    ],
+    "related": [
+      "history",
+      "english-literature",
+      "economics",
+      "a-level",
+      "gcse"
+    ],
+    "url": "https://www.stjohns.excalibur.org.uk/sixth-form/",
+    "label": "St John’s Marlborough sixth form",
+    "second": null
+  },
+  "warminster": {
+    "title": "Online tutors in Warminster for Maths, English and entrance exams",
+    "lead": "From a difficult Year 7 topic to GCSE revision, we help families in Warminster choose what is worth practising at home.",
+    "question": "Does every independent school require 13+ coaching?",
+    "answer": "No. Warminster School’s 2026–27 admissions policy says its entry assessments need no special preparation. Check the current arrangements with the school before arranging any exam tuition.",
+    "task": "If the concern is everyday reading, ask your child to summarise a page and show where the author hints at a character’s mood. A difficulty explaining the evidence is a specific skill to address in an English lesson.",
+    "staff": [
+      "Lucy",
+      "Mandy"
+    ],
+    "related": [
+      "ks3",
+      "english",
+      "maths",
+      "13-plus",
+      "gcse"
+    ],
+    "url": "https://www.warminsterschool.org.uk/wp-content/uploads/2026/09/Admissions-Policy-2026-27.pdf",
+    "label": "Warminster School admissions policy 2026–27 (PDF)",
+    "second": null
+  },
+  "maths": {
+    "title": "Online Maths tutors in Wiltshire",
+    "lead": "From fractions in primary school to A-level calculus, we match your child with a Maths tutor who can find the first step they cannot yet do alone.",
+    "question": "Why do the same mistakes keep coming back?",
+    "answer": "A pupil who writes 3(x + 4) = 3x + 4 may be remembering half a rule. Put x = 2 into both expressions. The original gives 18 and their answer gives 10. Drawing three lots of x + 4 explains why the constant must be 12.",
+    "task": "Try 5(2x − 3) next. Ask for a check using x = 1. Both forms should give −5. In a lesson we can then move from expanding brackets to solving equations containing brackets.",
+    "staff": [
+      "Grace",
+      "Jake"
+    ],
+    "related": [
+      "gcse",
+      "ks3",
+      "a-level",
+      "further-maths",
+      "swindon"
+    ],
+    "url": "",
+    "label": "",
+    "second": [
+      "Foundation or Higher?",
+      "Tell us the tier your school has entered you for, the exam board and the last topic you lost marks on. We can practise the relevant paper and discuss evidence of progress. Your school decides the entry tier."
+    ]
+  },
+  "english": {
+    "title": "Online English Language tutors in Wiltshire",
+    "lead": "Get one-to-one help with KS3 reading, GCSE English Language papers and IGCSE writing. We use your own paragraphs to show where an answer could be more precise.",
+    "question": "What is the difference between naming a technique and analysing it?",
+    "answer": "“The writer uses a metaphor” identifies the method. Add what one word suggests. In “a ribbon of road”, the noun suggests a thin, winding strip. It makes the road look small against the landscape.",
+    "task": "Read one unfamiliar paragraph. Underline a word, explain its associations, then link those ideas to the question. For writing practice, change the same description to make the road feel dangerous.",
+    "staff": [
+      "Wahida",
+      "Lucy"
+    ],
+    "related": [
+      "english-literature",
+      "gcse",
+      "igcse",
+      "ks3",
+      "swindon"
+    ],
+    "url": "https://www.aqa.org.uk/subjects/english/gcse/english-8700/specification/specification-at-a-glance",
+    "label": "AQA GCSE English Language assessment overview",
+    "second": null
+  },
+  "english-literature": {
+    "title": "GCSE and A-level English Literature tutors",
+    "lead": "Tell us the set text, exam board and question your child finds hardest. A tutor can help them build a convincing argument from a short quotation.",
+    "question": "How much of a quotation do I need?",
+    "answer": "Choose the shortest part that lets you analyse the language accurately. In Macbeth, “sleep no more” makes sleep sound like a privilege Macbeth has lost. A stronger paragraph links that loss of peace to his decision to murder Duncan.",
+    "task": "Close the book. Write a one-sentence argument about guilt, add a short quotation and explain a single word. Then ask where else in the play that argument holds or changes.",
+    "staff": [
+      "Wahida"
+    ],
+    "related": [
+      "english",
+      "history",
+      "gcse",
+      "a-level",
+      "marlborough"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "business": {
+    "title": "GCSE and A-level Business Studies tutors online",
+    "lead": "Turn definitions into case-study answers. Practise break-even calculations, financial decisions and evaluation with a Business tutor who can mark your reasoning as you go.",
+    "question": "Why does a correct definition earn so few marks?",
+    "answer": "Consider a bakery deciding whether to cut its price from £4 to £3.50. With variable cost of £1, contribution falls from £3 to £2.50. On fixed costs of £600, the bakery must now sell 240 loaves to break even instead of 200.",
+    "task": "Give a judgement. If the oven can only produce 225 loaves in that period, the lower price cannot cover costs at that capacity. That detail turns arithmetic into a business recommendation.",
+    "staff": [
+      "Shihab",
+      "May"
+    ],
+    "related": [
+      "economics",
+      "maths",
+      "gcse",
+      "a-level",
+      "swindon"
+    ],
+    "url": "",
+    "label": "",
+    "second": [
+      "What should I bring for a case-study lesson?",
+      "Bring the full case, the question and your attempt, including calculations. We can pick out one relevant figure, trace its effect on profit or cash flow, then practise a conclusion that changes if the assumptions change."
+    ]
+  },
+  "tmua": {
+    "title": "Online TMUA tutors for mathematical reasoning",
+    "lead": "Practise non-calculator problem solving and mathematical logic with an online TMUA tutor. Bring an attempted problem so we can look at how you chose your method.",
+    "question": "How should I split my TMUA preparation?",
+    "answer": "UAT-UK sets two 75-minute papers of 20 multiple-choice questions each. Paper 1 focuses on applying mathematical knowledge. Paper 2 tests mathematical reasoning. Calculators are not allowed.",
+    "task": "Try a small set from each official practice paper. Record whether each lost mark came from missing knowledge, choosing a long method, misreading a condition or running out of time. Bring two contrasting examples to a lesson.",
+    "staff": [
+      "Thomas",
+      "Shihab"
+    ],
+    "related": [
+      "further-maths",
+      "maths",
+      "a-level",
+      "university"
+    ],
+    "url": "https://esat-tmua.ac.uk/tmua-preparation-materials/",
+    "label": "Official TMUA papers and practice materials",
+    "second": [
+      "Try a second problem about logic",
+      "If n² is a multiple of 4, must the integer n be a multiple of 4? Take n = 2. Its square is 4, but 2 is not divisible by 4. That single counterexample settles the question. In contrast, n must be even because every odd integer has an odd square."
+    ]
+  },
+  "gcse": {
+    "title": "Online GCSE tutors in Wiltshire",
+    "lead": "Bring a Year 10 assessment or Year 11 mock. We can help with Maths, English Language, Literature and Science in separate one-to-one lessons.",
+    "question": "How do I turn mock results into a revision plan?",
+    "answer": "Take one paper and mark each lost point with a reason. Use “couldn’t start”, “method broke down” or “ran out of time”. Total the marks in each group. This gives a better first lesson brief than a grade alone.",
+    "task": "For a topic you could not start, work through one model answer. Close it and try a different question. For timing, retry an unfinished question without a clock before practising a short timed set.",
+    "staff": [
+      "Lucy",
+      "Martin"
+    ],
+    "related": [
+      "maths",
+      "english",
+      "english-literature",
+      "physics",
+      "chemistry",
+      "biology",
+      "swindon"
+    ],
+    "url": "",
+    "label": "",
+    "second": [
+      "Should we split an hour between two subjects?",
+      "We recommend one subject per hour. Working through the first attempt, correcting it together and checking a fresh question often takes longer than expected. If budget is tight, start with the subject where the next assessment matters most."
+    ]
+  },
+  "primary": {
+    "title": "Online primary Maths and English tutors in Wiltshire",
+    "lead": "For KS1 and KS2 pupils we can start with familiar objects, short reading tasks and conversation. Tell us if a formal test would put your child off.",
+    "question": "How do I tell whether the difficulty is reading or arithmetic?",
+    "answer": "Try asking “What is 24 divided by 4?” Then ask how many bags you could fill with 24 apples if each bag held four. If the number question is easy but the story is hard, draw the groups together.",
+    "task": "Read the story aloud, have your child move 24 counters into bags of four, then let them write the calculation. Change the group size to six and ask them to explain what changed.",
+    "staff": [
+      "Mandy",
+      "Madeleine"
+    ],
+    "related": [
+      "sats",
+      "11-plus",
+      "maths",
+      "ks3",
+      "salisbury"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "sats": {
+    "title": "Year 6 SATs tutors for Maths and English",
+    "lead": "Practise KS2 arithmetic, reasoning, reading and grammar with a tutor who can see where your child needs help.",
+    "question": "Arithmetic or reasoning first?",
+    "answer": "Try a short calculation, then put the same numbers into a word problem. If both are difficult, build the calculation first. If only the word problem is tricky, spend time drawing what it describes.",
+    "task": "Use a published KS2 paper below. Cover up the answer space and ask your child to explain what they are looking for before reaching for a pencil.",
+    "staff": [
+      "Madeleine",
+      "Mandy"
+    ],
+    "related": [
+      "primary",
+      "maths",
+      "11-plus",
+      "ks3"
+    ],
+    "url": "https://www.gov.uk/government/publications/key-stage-2-tests-2026-mathematics-test-materials",
+    "label": "Official KS2 Maths papers and mark schemes",
+    "second": null
+  },
+  "11-plus": {
+    "title": "11+ tutors in Wiltshire for grammar school entry",
+    "lead": "Choose practice that matches the school. We can help with comprehension, vocabulary, arithmetic and reasoning in individual online lessons.",
+    "question": "How can I start without overwhelming my child?",
+    "answer": "Use a few examples from the school’s recommended familiarisation materials first. For South Wilts Grammar School, the published areas are Maths, English and verbal reasoning. Other schools can use different assessments.",
+    "task": "If a child is stuck on a word pair, ask them to explain the connection aloud. For “bird is to nest as bee is to …”, the link is where the animal lives. “Hive” fits. “Honey” is related to bees but uses a different relationship.",
+    "staff": [
+      "Georgia",
+      "Madeleine"
+    ],
+    "related": [
+      "primary",
+      "sats",
+      "salisbury",
+      "13-plus"
+    ],
+    "url": "https://www.swgs.wilts.sch.uk/the-11-plus-process/",
+    "label": "South Wilts 11+ guidance and practice links",
+    "second": null
+  },
+  "physics": {
+    "title": "Physics tutor for Wiltshire students",
+    "lead": "Make difficult concepts easier to visualise, practise calculations and build confidence with practical and written exam questions.",
+    "question": "When should I convert units?",
+    "answer": "A 200 g trolley accelerates at 3 m/s². The equation F = ma uses kilograms, so the mass is 0.2 kg. The resultant force is 0.6 N. Using 200 would give a value a thousand times too big.",
+    "task": "Before substituting numbers, write the unit expected beside each symbol. Check the final unit and whether the size of the answer makes sense.",
+    "staff": [
+      "Andy",
+      "Geoffrey"
+    ],
+    "related": [
+      "maths",
+      "gcse",
+      "a-level",
+      "chippenham"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "chemistry": {
+    "title": "Chemistry tutor for Wiltshire students",
+    "lead": "Learn the reasons behind reactions and calculations rather than relying on memorised steps alone.",
+    "question": "How do I use a balanced equation?",
+    "answer": "In 2H₂ + O₂ → 2H₂O, two moles of hydrogen react with one mole of oxygen. Six moles of hydrogen need three moles of oxygen. The coefficients give a mole ratio, not a mass ratio.",
+    "task": "Write the mole ratio under the equation before reaching for a calculator. Then ask how much water forms if oxygen is in excess.",
+    "staff": [
+      "Usman",
+      "Elizabeth"
+    ],
+    "related": [
+      "biology",
+      "physics",
+      "maths",
+      "gcse",
+      "a-level"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "biology": {
+    "title": "Biology tutor for Wiltshire students",
+    "lead": "Organise complex biological knowledge and practise precise scientific explanations for mark-scheme questions.",
+    "question": "How can I improve a six-mark explanation?",
+    "answer": "Start with the change, name the process and explain the consequence. During exercise, muscles use more ATP. Faster aerobic respiration increases oxygen demand, so more oxygen must reach the muscle cells.",
+    "task": "Draw the chain as arrows first. Turn each arrow into a sentence with a reason. Then remove repeated statements that add no new biological detail.",
+    "staff": [
+      "Usman",
+      "Elizabeth"
+    ],
+    "related": [
+      "chemistry",
+      "gcse",
+      "igcse",
+      "a-level"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "further-maths": {
+    "title": "Further Maths tutor for Wiltshire students",
+    "lead": "Work through advanced algebra, calculus, mechanics and proof with a specialist tutor.",
+    "question": "How do I avoid losing a solution in algebra?",
+    "answer": "Dividing x² = 3x by x silently assumes x is non-zero. Rearrange and factorise to get x(x − 3) = 0. Both 0 and 3 are solutions.",
+    "task": "Check the conditions on each algebraic step. For A-level Further Maths, tell us the optional modules your school teaches so we can cover the right material.",
+    "staff": [
+      "Grace",
+      "Jordan"
+    ],
+    "related": [
+      "maths",
+      "a-level",
+      "tmua",
+      "chippenham"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "economics": {
+    "title": "Economics tutor for Wiltshire students",
+    "lead": "Understand economic models and improve the analysis, evaluation and structure of exam responses.",
+    "question": "What makes a diagram useful in an essay?",
+    "answer": "Consider a rise in oil prices for an importing economy. Higher production costs can shift short-run aggregate supply left. With demand unchanged, the model predicts a higher price level and lower real output.",
+    "task": "Label the original and new equilibria. Then explain why the effect might be smaller if firms had already agreed a fixed energy price.",
+    "staff": [
+      "May"
+    ],
+    "related": [
+      "business",
+      "maths",
+      "a-level",
+      "marlborough"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "computer-science": {
+    "title": "Computer Science tutor for Wiltshire students",
+    "lead": "Strengthen programming confidence, computational thinking and theoretical knowledge.",
+    "question": "Why does my program work on just one example?",
+    "answer": "A check written as age > 16 rejects a pupil aged exactly 16. If the rule is “at least 16”, the comparison must include equality. Test 15, 16 and 17.",
+    "task": "Write the predicted output before running each test. Bring your programming language and exam board so we can practise tracing the code in the expected format.",
+    "staff": [
+      "Martin"
+    ],
+    "related": [
+      "maths",
+      "gcse",
+      "ks3"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "history": {
+    "title": "History tutor for Wiltshire students",
+    "lead": "Develop strong historical knowledge, source evaluation and well-structured essays.",
+    "question": "How can I make a judgement about causes?",
+    "answer": "Separate the event that set something off from the conditions that made it possible. A short-term trigger explains timing. A longer-term cause may explain how widely the consequences spread.",
+    "task": "Use a topic from your own depth study. Write one paragraph arguing for each explanation and compare them against the same criterion, such as timing.",
+    "staff": [
+      "May"
+    ],
+    "related": [
+      "english-literature",
+      "geography",
+      "gcse",
+      "a-level"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "geography": {
+    "title": "Geography tutor for Wiltshire students",
+    "lead": "Interpret maps, data, case studies and geographical processes confidently.",
+    "question": "How can I use case-study evidence well?",
+    "answer": "A place name alone says very little. For a flood case study, connect a specific land use to surface runoff and explain why that affected people living downstream.",
+    "task": "Choose one figure from your notes. Cover the heading and explain what it measures, where it applies and how it answers the question.",
+    "staff": [
+      "Solomon",
+      "May"
+    ],
+    "related": [
+      "history",
+      "biology",
+      "gcse",
+      "a-level"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "french": {
+    "title": "French tutor for Wiltshire students",
+    "lead": "Improve listening, speaking, grammar, reading and written communication with personalised language practice.",
+    "question": "How can I extend a speaking answer?",
+    "answer": "Start with “Je joue au tennis”. Add a reason, “parce que ça me détend”, then change the time frame with “hier, j’ai joué avec ma sœur”.",
+    "task": "Record the answer once with notes and once without. Ask your tutor to change the question so that you have to adapt a verb instead of reciting the same script.",
+    "staff": [
+      "Madeleine"
+    ],
+    "related": [
+      "spanish",
+      "gcse",
+      "ks3"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "spanish": {
+    "title": "Spanish tutor for Wiltshire students",
+    "lead": "Build practical language skills and fluency while preparing for school assessments and exams.",
+    "question": "How can I show a change of time in speaking?",
+    "answer": "Compare “voy al cine” with “ayer fui al cine”. The time word helps, but the change from voy to fui makes the past action clear.",
+    "task": "Pick a familiar activity and give one sentence each for yesterday, today and tomorrow. A tutor can follow up with an unexpected question about who joined you.",
+    "staff": [
+      "Madeleine"
+    ],
+    "related": [
+      "french",
+      "gcse",
+      "ks3"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "psychology": {
+    "title": "Psychology tutor for Wiltshire students",
+    "lead": "Learn theories, research methods and the structure of clear evaluative answers.",
+    "question": "How do I write a testable hypothesis?",
+    "answer": "“Music helps memory” leaves both variables vague. Compare the number of words recalled from a fixed list after learning in silence or with instrumental music.",
+    "task": "Keep study time and recall time equal. Ask what else could affect the result and how you would control it. Bring the research methods question and board to your enquiry.",
+    "staff": [],
+    "related": [
+      "biology",
+      "maths",
+      "a-level"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "politics": {
+    "title": "Politics tutor for Wiltshire students",
+    "lead": "Strengthen understanding of UK and comparative politics and develop balanced evaluative arguments.",
+    "question": "What makes a balanced Politics essay?",
+    "answer": "Set a criterion before choosing evidence. A voting system can be judged by how closely seats match votes, or by whether voters can identify a local representative.",
+    "task": "Use the same criterion for the argument and counterargument in each paragraph. End by explaining why one criterion should carry more weight for this question.",
+    "staff": [],
+    "related": [
+      "history",
+      "economics",
+      "a-level"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "welsh": {
+    "title": "Welsh language tutor online",
+    "lead": "Learn Welsh language skills through a group experienced in Welsh-medium tutoring, subject to tutor availability.",
+    "question": "Can I practise Welsh from Wiltshire?",
+    "answer": "Yes. Tell us whether you are starting as an adult, supporting a child in Welsh-medium education or preparing for a specific qualification. Include the variety of Welsh you hear at home if you have a preference.",
+    "task": "Start with one exchange you actually need, such as asking someone about their weekend. Practise a likely reply and a follow-up question as well as the opening line.",
+    "staff": [],
+    "related": [
+      "gcse",
+      "primary"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "ks3": {
+    "title": "KS3 tutoring for Wiltshire students",
+    "lead": "Bridge the move into secondary subjects and secure the knowledge needed for confident GCSE study.",
+    "question": "What should be secure before GCSE algebra?",
+    "answer": "Check whether your child can calculate 5 − 8, use brackets and find a fraction of an amount. Difficulty with negatives can look like an algebra problem once letters appear.",
+    "task": "Compare 2 × (−3) + 5 with 2x + 5 for x = −3. Both equal −1. If the numerical version works, focus on substitution and notation.",
+    "staff": [
+      "Lucy",
+      "Martin"
+    ],
+    "related": [
+      "maths",
+      "english",
+      "gcse",
+      "primary"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "13-plus": {
+    "title": "13 Plus tutors for Wiltshire students",
+    "lead": "Prepare for school-specific 13+ tests with individual subject support and exam practice.",
+    "question": "Does 13+ always mean Common Entrance?",
+    "answer": "Schools set their own requirements. Before choosing materials, check whether the school wants its own test, a pre-test, Common Entrance papers or another assessment.",
+    "task": "Give the tutor the school’s published guidance. For a written English task, try planning the opening and final sentence before writing the middle. Discuss how these choices affect the reader.",
+    "staff": [],
+    "related": [
+      "english",
+      "maths",
+      "ks3",
+      "warminster"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "igcse": {
+    "title": "IGCSE tutors for Wiltshire students",
+    "lead": "Prepare for Pearson Edexcel and Cambridge International IGCSEs with syllabus-matched teaching.",
+    "question": "Why does the syllabus code matter?",
+    "answer": "Two International GCSE courses with the same subject name can use different paper structures. The front page of a recent paper usually identifies the board, syllabus and component.",
+    "task": "Send the qualification title and paper code in your enquiry. For a science practical question, bring your table of results so we can check units, precision and conclusions.",
+    "staff": [
+      "Usman"
+    ],
+    "related": [
+      "biology",
+      "chemistry",
+      "maths",
+      "english"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "a-level": {
+    "title": "A-Level tutors for Wiltshire students",
+    "lead": "Develop deeper subject understanding and exam technique for Year 12 and Year 13.",
+    "question": "Why did my GCSE revision routine stop working?",
+    "answer": "At A-level you may recognise a worked solution but struggle to select the first step independently. Practise choosing between two methods and explaining why one fits the question.",
+    "task": "After reviewing a solution, close it and write only the first two lines of a fresh problem. Then finish it without prompts and check the reasoning against a mark scheme.",
+    "staff": [
+      "Grace",
+      "Andy"
+    ],
+    "related": [
+      "maths",
+      "physics",
+      "chemistry",
+      "biology",
+      "economics",
+      "further-maths",
+      "tmua"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  },
+  "ucat": {
+    "title": "UCAT tutors for Wiltshire students",
+    "lead": "Build familiarity with the UCAT sections, efficient decision-making and timed test practice.",
+    "question": "Should I start with timed practice?",
+    "answer": "First separate errors caused by reading the prompt, interpreting data and managing time. Check your approach on an untimed set before using the official timing for that subtest.",
+    "task": "For quantitative reasoning, estimate the answer before calculating. If a result is ten times larger than expected, check decimal places and units. Use the UCAT Consortium’s own practice materials.",
+    "staff": [
+      "Muskan"
+    ],
+    "related": [
+      "biology",
+      "chemistry",
+      "a-level"
+    ],
+    "url": "https://www.ucat.ac.uk/about-ucat/test-format-and-scoring",
+    "label": "Official UCAT format and scoring",
+    "second": null
+  },
+  "university": {
+    "title": "University Maths tutors online",
+    "lead": "Get tailored help with demanding mathematical techniques and core university modules.",
+    "question": "Can a tutor help with my specific module?",
+    "answer": "Send the module title and a short list of topics. A first-year calculus course for engineers may emphasise modelling, while a mathematics course may require proofs from definitions.",
+    "task": "Bring an unassessed example and mark the first line you cannot justify. A tutor can work through a parallel example and help you check the reasoning in your own work.",
+    "staff": [
+      "Jake",
+      "Thomas"
+    ],
+    "related": [
+      "maths",
+      "further-maths",
+      "tmua"
+    ],
+    "url": "",
+    "label": "",
+    "second": null
+  }
+}

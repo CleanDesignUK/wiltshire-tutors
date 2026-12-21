@@ -1,12 +1,12 @@
 {% extends 'base.html' %}
-{% from 'components/form.html' import enquiry_form %}
+{% from 'components/form.html' import enquiry_form with context %}
 {% from 'components/sections.html' import faq_section %}
 {% block content %}
 <section class="opening"><div class="wrap split">
 <div>
 <div class="kicker"><i class="bi bi-geo-alt-fill"></i> Online tutoring across Wiltshire</div>
-<h1>One-to-one<br>tuition that<br><em>clicks.</em></h1>
-<p>Find a UK tutor who explains things your child’s way. From primary school to A-level, we match lessons to their subject, pace and exam board.</p>
+<h1>Online tutors<br>for <em>Wiltshire</em><br>families.</h1>
+<p>One-to-one Maths, English and Science lessons from home. Primary to GCSE from £23 an hour, A-level from £28. Ask for a free 10–15 minute introductory meeting.</p>
 <div class="actions"><a class="go" href="#home-enquiry">Find a tutor <span>→</span></a><a class="more" href="/pricing.html">View prices</a></div>
 </div>
 <div class="portrait">
@@ -20,6 +20,7 @@
 <div class="choices">{% for slug,name,icon in [('maths','Maths','calculator'),('english','English','book'),('physics','Physics','lightning-charge'),('chemistry','Chemistry','droplet-half'),('biology','Biology','flower2'),('further-maths','Further Maths','infinity')] %}
 <a href="/subjects/{{ slug }}.html"><i class="bi bi-{{ icon }}"></i>{{ name }}<span>↗</span></a>{% endfor %}</div>
 <div class="levels">Browse by stage {% for exam in exams %}<a href="/exams/{{ exam.slug }}.html">{{ exam.name }}</a>{% endfor %}</div></section>
+<section class="wrap study-promo"><div><h2>Which GCSE Maths topics need work?</h2><p>Try ten questions and get a revision list with worked answers. No email needed.</p></div><a class="go" href="/gcse-maths-check.html">Start the free check →</a></section>
 <section class="soft"><div class="wrap block">
 <div class="heading"><h2>Who could teach your child?</h2><a class="more" href="/our-tutors.html">See all tutors →</a></div>
 <div class="people">{% for t in featured_tutors[:3] %}<article><img src="/assets/images/{{ t.photo }}" alt="{{ t.name }}" loading="lazy"><h3>{{ t.name }}</h3><strong>{{ t.speciality }}</strong><p>{{ t.description }}</p><a class="more" href="/contact.html?tutor={{ t.name }}">Ask about {{ t.name }} →</a></article>{% endfor %}</div>
@@ -32,5 +33,6 @@
 <div class="light-form-wrap">{{ enquiry_form('home-bottom') }}</div></section>
 <figure class="quote"><blockquote>“{{ testimonials[0].quote }}”</blockquote><figcaption>{{ testimonials[0].name }} · {{ testimonials[0].role }} · NWT Group</figcaption></figure>
 {{ faq_section(faqs) }}
+<section class="wrap towns"><h2>Help with the next step</h2><div class="levels"><a href="/exams/primary.html">Primary Maths and English</a><a href="/exams/gcse.html">Making sense of GCSE mocks</a><a href="/subjects/business.html">Business case studies</a><a href="/exams/tmua.html">TMUA practice</a><a href="/blog.html">Study guides</a></div></section>
 <section class="wrap towns"><h2>Online tutors across Wiltshire</h2><div class="levels">{% for town in home_towns %}<a href="/areas/{{ town.slug }}.html">{{ town.name }}</a>{% endfor %}<a href="/areas.html">All areas →</a></div></section>
 {% endblock %}

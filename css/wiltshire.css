@@ -100,3 +100,31 @@ body .cookie-banner{width:max-content;max-width:calc(100% - 24px);background:whi
 .detail-art details p{margin:12px 0 0}
 .detail-art .kicker{margin-bottom:12px}
 @media(max-width:800px){.detail-art{padding:24px!important}.team>span img{width:34px;height:34px}}
+.guide-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:7%;align-items:start}
+.guide-layout article p,.quiz p{font-size:17px;line-height:1.82}
+.guide-layout article h2{font-size:clamp(28px,3vw,40px);margin-bottom:22px}
+.guide-layout article h3,.quiz h2{margin:32px 0 16px}
+.match-list,.study-promo{padding:32px;background:var(--pale);border-radius:24px}
+.match-list h2,.study-promo h2{font-size:28px}
+.match{border-top:1px solid #dcd3ec;padding:22px 0}
+.match h3{font-size:22px;margin-bottom:8px}
+.match img{float:right;object-fit:cover;border-radius:50%;margin-left:12px}
+.match p{margin-bottom:8px}
+.reference{border-left:4px solid var(--purple);padding-left:18px;margin:28px 0}
+.lesson-topics{padding-left:1.2em;line-height:2}
+.detail-hero .rate-note{font-size:15px;margin:18px 0 0}
+.study-promo{display:flex;gap:20px;align-items:center;justify-content:space-between;margin-bottom:72px;background:#fff2cf}
+.study-promo .go{flex-shrink:0}.study-promo p{margin:0}
+#enquire .form-note{font-size:13px;margin:12px 0}
+.quiz{max-width:820px}.quiz fieldset{padding:0 0 30px;margin:0 0 32px;border-bottom:1px solid var(--border)}
+.quiz legend{font-size:21px;font-weight:800;line-height:1.45}
+.quiz legend small{display:block;color:var(--pink);font-size:15px;margin-bottom:10px}
+.answers{clear:both;display:flex;gap:10px;padding-top:10px}
+.answers label{cursor:pointer;flex:1;border:1px solid #cabee5;border-radius:12px;padding:12px;font-weight:700}
+.answers input{accent-color:var(--pink);margin-right:6px}
+.answers label:has(:checked){background:var(--pale);border-color:var(--pink)}
+.quiz summary,.quiz .result{font-weight:800;color:var(--pink-dark)}
+.quiz details p{margin:12px 0}.quiz .go{border:0}
+#report{margin-top:24px}#report h2{margin-top:0}#report li{margin-bottom:12px}
+@media(max-width:900px){.guide-layout{grid-template-columns:1fr;gap:24px}.study-promo{flex-direction:column;align-items:start}.study-promo,.match-list{padding:22px}}
+@media(max-width:580px){.answers{flex-direction:column}.detail-hero .actions{flex-wrap:wrap}.opening h1{font-size:clamp(41px,11.5vw,59px)}}

@@ -28,7 +28,7 @@ common_faqs=[
 {'q':'How much does one-to-one online tutoring cost?','a':'Prices start from £23 per hour for GCSE and below and £28 per hour for A-Level and above. Specialist tutors and qualifications may cost more; we confirm the exact price before you book.'},
 {'q':'Which exam boards do your tutors cover?','a':'Our wider tutoring network supports major UK specifications including AQA, Pearson Edexcel, OCR, Eduqas, WJEC and Cambridge International (CAIE). Please share the exact board or qualification when you enquire.'},
 {'q':'Is there a free trial lesson or a subscription?','a':'There is no free trial lesson. Tuition is pay as you go, with no compulsory subscription. Enquiries are free, and we confirm the tutor, rate and lesson details before booking.'},
-{'q':'How do I arrange a tutor?','a':'Send your name, email address, phone number and a brief message about the student’s year group, subject, exam board and preferred lesson times. Our team will respond to discuss suitable options.'}
+{'q':'How do I arrange a tutor?','a':'Send your name, email address and a brief message about the student’s year group, subject, exam board and preferred lesson times. Our team will respond to discuss suitable options.'}
 ]
 
 def breadcrumb(crumbs):
@@ -41,7 +41,7 @@ def build_schema(path,title,description,crumbs,kind='WebPage',service=None,artic
     if service:
         name,level,area=service
         service_id=SITE+path+'#service'
-        graph.append({'@type':'Service','@id':service_id,'name':name,'serviceType':level,'provider':{'@id':SITE+'/#organization'},'areaServed':[{'@type':'AdministrativeArea','name':'Wiltshire, England'},{'@type':'Place','name':area}],'availableChannel':{'@type':'ServiceChannel','serviceUrl':SITE+'/contact.html','name':'Live online tutoring'},'offers':{'@type':'AggregateOffer','priceCurrency':'GBP','lowPrice':'23','offerCount':'2','description':'Starting prices: GCSE and below from £23/hr; A-Level and above from £28/hr. Individual prices vary.'}})
+        graph.append({'@type':'Service','@id':service_id,'name':name,'serviceType':level,'provider':{'@id':SITE+'/#organization'},'areaServed':[{'@type':'AdministrativeArea','name':'Wiltshire, England'},{'@type':'Place','name':area}],'availableChannel':{'@type':'ServiceChannel','serviceUrl':SITE+'/contact.html','name':'Live online tutoring'}})
         page['mainEntity']={'@id':service_id}
     if article:
         graph.append({'@type':'BlogPosting','@id':SITE+path+'#article','headline':article['title'],'datePublished':article['date'],'dateModified':article['date'],'image':SITE+'/assets/images/og-wiltshire-tutoring.jpg','author':{'@type':'Organization','name':'Wiltshire Tutoring Team'},'publisher':{'@id':SITE+'/#organization'},'mainEntityOfPage':{'@id':SITE+path+'#webpage'},'description':article['excerpt'],'inLanguage':'en-GB'})
@@ -51,12 +51,50 @@ def build_schema(path,title,description,crumbs,kind='WebPage',service=None,artic
 def faq_schema(faqs):return {'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':q['q'],'acceptedAnswer':{'@type':'Answer','text':q['a']}} for q in faqs]} if faqs else None
 
 practice=load('practice')
+guides=load('lessons')
+directory={t['name']:t for t in tutors}
+destinations={x['slug']:('/'+group+'/'+x['slug']+'.html',x['name']+(' tutors' if group=='areas' else ' tuition')) for group,items in [('subjects',subjects),('exams',exams),('areas',areas)] for x in items}
+reading_map={'maths':0,'gcse':0,'swindon':0,'physics':1,'11-plus':2,'13-plus':2,'salisbury':2,'further-maths':3,'a-level':3,'tmua':3}
+def add_guide(args):
+    item=args['item']
+    slug=item['slug']
+    guide=guides[slug]
+    titles={
+        'maths':'Maths Tutors in Wiltshire | GCSE & A-Level Online Tuition',
+        'english':'English Tutors in Wiltshire | GCSE English Language Online',
+        'tmua':'Online TMUA Tutors | Logic, Problem Solving & Practice Papers',
+        'swindon':'Tutors in Swindon | Online Maths, English & Science from £23',
+        'salisbury':'Salisbury Tutors | Online 11+, GCSE & A-Level Tuition',
+        'gcse':'GCSE Tutors in Wiltshire | Online Tuition from £23 an Hour',
+        '11-plus':'11 Plus Tutors in Wiltshire | Online 11+ and Salisbury Prep',
+        'primary':'Primary Tutors in Wiltshire | KS1 & KS2 Maths and English',
+        'business':'Business Studies Tutors | Online GCSE & A-Level Tuition',
+        'welsh':'Welsh Tutors Online | Welsh Language Lessons in Wiltshire',
+        'politics':'Online A-Level Politics Tutors | Wiltshire Tutoring',
+        'university':'University Maths Tutors Online | Wiltshire Tutoring'
+    }
+    title=titles.get(slug,guide['title'] if args['detail_type']=='areas' else 'Online '+item['name']+' Tutors | Wiltshire Tutoring')
+    rate='GCSE and below from £23/hr. A-level and above from £28/hr.'
+    if slug in ('tmua','ucat','university','a-level','politics'):rate='A-level and above from £28/hr.'
+    elif slug in ('primary','gcse','ks3','sats','11-plus','13-plus','igcse'):rate='GCSE and below from £23/hr.'
+    elif slug=='welsh':rate='Ask us for a quote for your level.'
+    args.update(guide=guide,example=practice[slug],staff=[directory[n] for n in guide['staff']],crosslinks=[destinations[n] for n in guide['related']],rate=rate,reading=posts[reading_map[slug]] if slug in reading_map else None)
+    descriptions={
+        'business':'Practise GCSE and A-level Business calculations, evaluation and case studies with an online tutor. See a worked break-even example and ask about rates.',
+        'swindon':'Find an online tutor in Swindon for primary, GCSE or A-level. Explore Maths, English and Science lessons, starting prices and tutor profiles.'
+    }
+    if args['detail_type']=='subjects' and slug not in titles:
+        title=item['name']+' Tutors in Wiltshire | Online Lessons'
+    return title,descriptions.get(slug,guide['lead'])
+
 built=[]
 def render(template,path,title,description,page_type,crumbs=None,faqs=None,service=None,article=None,**kwargs):
     if not path.startswith('/'):raise ValueError(path)
     if not crumbs:crumbs=[('Home','/'),(title.split('|')[0].strip(),path)]
+    if template=='detail.html':
+        title,description=add_guide(kwargs)
+        faqs=None
     context={'path':path,'meta':{'title':title,'description':description},'page_type':page_type,'article':bool(article),'schema':build_schema(path,title,description,crumbs,service=service,article=article),'faq_schema':faq_schema(faqs),'faqs':faqs or [],'subjects':subjects,'nav_subjects':[x for x in subjects if x['slug'] in ('maths','physics','chemistry','biology','english','english-literature','further-maths','economics','business','computer-science','history','geography','french','spanish')], 'exams':exams,'areas':areas,'testimonials':testimonials,'tutors':tutors,'featured_tutors':featured_tutors,'extra_subjects':extra_subjects,'all_towns':all_towns,'posts':posts,'subject_icons':subject_icons,**kwargs}
-    if template=='detail.html':context['example']=practice[kwargs['item']['slug']]
     content=env.get_template(template).render(**context)
     target=ROOT/('index.html' if path=='/' else path.lstrip('/'))
     target.parent.mkdir(parents=True,exist_ok=True)
@@ -67,7 +105,7 @@ def render(template,path,title,description,page_type,crumbs=None,faqs=None,servi
 home_faqs=[common_faqs[0],common_faqs[1],common_faqs[2],common_faqs[3],{'q':'Do you provide GCSE Physics and A-Level Maths tutoring for Wiltshire students?','a':'Yes, our wider tutoring network includes specialist Physics and Maths tutors. We confirm each tutor’s availability and suitability for the exact GCSE or A-Level specification before booking.'}]
 
 home_towns=[{'name':a['name'],'slug':a['slug']} for a in areas[:8]]
-render('home.html','/','Wiltshire Tutors | Online Maths, English & Science from £23','Online tutoring for Wiltshire students: GCSE Maths, Physics, Chemistry, Biology, English, SATs, 11+, A-Level and TMUA. Swindon, Salisbury & more. From £23/hr.','home',faqs=home_faqs,service=('Online one-to-one tutoring for Wiltshire students','Primary, KS3, GCSE, A-Level and entrance exams','Wiltshire'),featured_subjects=[next(s for s in subjects if s['slug']==slug) for slug in ['maths','physics','chemistry','biology','english','further-maths','computer-science','economics']],featured_exams=[next(e for e in exams if e['slug']==slug) for slug in ['gcse','a-level','sats','11-plus','13-plus','ucat','tmua','igcse']],home_towns=home_towns)
+render('home.html','/','Wiltshire Tutors | Online Maths, English & Science from £23','Find a one-to-one online tutor for Maths, English or Science in Wiltshire. Primary to GCSE from £23/hr and A-level from £28/hr. Meet your tutor before booking.','home',faqs=home_faqs,service=('Online one-to-one tutoring for Wiltshire students','Primary, KS3, GCSE, A-Level and entrance exams','Wiltshire'),featured_subjects=[next(s for s in subjects if s['slug']==slug) for slug in ['maths','physics','chemistry','biology','english','further-maths','computer-science','economics']],featured_exams=[next(e for e in exams if e['slug']==slug) for slug in ['gcse','a-level','sats','11-plus','13-plus','ucat','tmua','igcse']],home_towns=home_towns)
 
 hubs={
 'subjects':{'hub_name':'All Subjects','label':'MATHS, SCIENCE, ENGLISH & MORE','heading':'Online subject tutoring for Wiltshire students','lead':'Explore one-to-one online tutoring for Maths, Physics, Chemistry, Biology, English, Further Maths and more across Wiltshire. Lessons are tailored to subject, level and exam board.','grid_heading':'Subjects we help students master.','grid_intro':'Choose a subject to explore how our tutoring works, the topics we cover and how to enquire.','section_title':'Different subjects. The same personal approach.','section_body':'Our tutors use guided explanation, structured practice and feedback appropriate to each subject, from calculation-heavy Maths and Physics to analytical writing in English and History.','split_image':'/assets/images/maths-physics-tutor-online-one-to-one-uk.jpg'},
@@ -87,24 +125,17 @@ render('careers.html','/careers.html','Become an Online Tutor | Careers | Wiltsh
 render('tutor-directory.html','/our-tutors.html','Online Tutor Directory for Wiltshire Students | Subjects and Levels','Browse online tutors in the North Wales Tutoring Group network for Wiltshire students. Search Maths, Physics, English and Science by subject and school stage.','tutor-directory',crumbs=[('Home','/'),('Our Tutors','/tutors.html'),('Tutor Directory','/our-tutors.html')],faqs=[{'q':'Are these tutors located in Wiltshire?','a':'Not necessarily. Tutors are part of our wider UK online tutoring network. We do not advertise physical Wiltshire offices or guarantee individual availability.'},common_faqs[1],common_faqs[4]],directory_tutors=tutors,directory_subjects=sorted({label.strip() for tutor in tutors for label in tutor['speciality'].split(' · ')}))
 render('pricing.html','/pricing.html','Online Tutoring Prices Wiltshire | GCSE from £23, A-Level £28','See online tutoring starting prices for Wiltshire students: from £23/hr for GCSE and below and from £28/hr for A-Level and above. Flexible pay-as-you-go lessons.','pricing',faqs=[common_faqs[1],common_faqs[3],{'q':'What is your cancellation policy?','a':'We require at least 24 hours’ notice to cancel or rearrange a lesson. Late cancellations may be charged in full; your booking details will explain the policy.'},{'q':'Do I pay the tutor directly?','a':'Our team confirms the payment arrangements when the lesson is booked. Payment is made before the scheduled lesson.'}])
 
-for s in subjects:
-    path=f"/subjects/{s['slug']}.html"
-    fs=[{'q':f"Can Wiltshire students get online {s['name']} tutoring?",'a':f"Yes. Wiltshire Tutoring helps families in Swindon, Salisbury, Trowbridge, Chippenham and wider Wiltshire find suitable online {s['name']} tuition, subject to tutor availability."},common_faqs[1],common_faqs[2]]
-    rel=[x for x in subjects if x['slug']!=s['slug']][:6]
-    render('detail.html',path,f"{s['name']} Tutor Wiltshire | Online GCSE & A-Level Tuition",f"Online {s['name']} tutoring for Wiltshire students for GCSE, A-Level and relevant school stages. Personalised UK tutors serving Swindon, Salisbury and beyond. Enquire today.",'subject',crumbs=[('Home','/'),('Subjects','/subjects.html'),(s['name'],path)],faqs=fs,service=(f"Online {s['name']} tutoring for Wiltshire students",'School and exam tuition','Wiltshire'),item=s,detail_type='subjects',related=rel,badge=f"ONLINE {s['name'].upper()} TUTORING",feature_icon=subject_icons[s['slug']])
-
-for e in exams:
-    path=f"/exams/{e['slug']}.html"
-    fs=[{'q':f"Can Wiltshire Tutoring help with {e['name']} preparation?",'a':f"Yes. We can discuss online {e['name']} preparation across Wiltshire and match suitable specialist tutoring subject to experience and availability."},common_faqs[1],{'q':'Will my lessons follow the right exam specification?','a':'We ask for the exact exam or assessment, awarding body where relevant, year group and topics before suggesting a study plan. Always check admissions requirements and test dates with the official provider.'}]
-    render('detail.html',path,f"{e['name']} Tutor Wiltshire | Online Exam Preparation",f"Online {e['name']} preparation for students across Wiltshire, including Swindon, Salisbury, Trowbridge and Chippenham with flexible one-to-one lessons.",'exam',crumbs=[('Home','/'),('Exam Preparation','/exams.html'),(e['name'],path)],faqs=fs,service=(f"{e['name']} preparation and tutoring for Wiltshire students",e['subtitle'],'Wiltshire'),item=e,detail_type='exams',related=[x for x in exams if x['slug']!=e['slug']][:6],badge=f"{e['name'].upper()} EXAM PREPARATION",feature_icon='bi-mortarboard')
-
-for a in areas:
-    path=f"/areas/{a['slug']}.html"
-    a=dict(a, title=f"Online tutors for students in {a['name']}, Wiltshire",subtitle=a['lead'])
-    fs=[{'q':f"Do you provide online tutoring for {a['name']} students?",'a':f"Yes. Our online one-to-one tutoring service is available to students in {a['name']} and surrounding Wiltshire communities."}, {'q':f"Which subjects can students in {a['name']} study?",'a':'We can help arrange online Maths, Physics, Chemistry, Biology, English, Further Maths and other subjects from primary to A-Level, subject to tutor availability.'}, {'q':f"Do you have an office in {a['name']}?",'a':f"No. Wiltshire Tutoring provides online tuition. Our {a['name']} page describes a service area, not a physical tutoring office."}]
-    render('detail.html',path,f"Online Tutors {a['name']} | GCSE Maths, Physics & A-Level",f"Online one-to-one Maths, Physics, English, GCSE and A-Level tutors for {a['name']}, Wiltshire. Experienced UK tutoring network. From £23/hr.",'area',crumbs=[('Home','/'),('Wiltshire Areas','/areas.html'),(a['name'],path)],faqs=fs,service=(f"Online GCSE, A-Level and Maths tutoring for {a['name']} students",'Live online tutoring',a['name']+', Wiltshire'),item=a,detail_type='areas',related=[x for x in areas if x['slug']!=a['slug']][:6],badge=f"{a['name'].upper()} · WILTSHIRE",feature_icon='bi-geo-alt')
+for group,items,kind,label in [('subjects',subjects,'subject','Subjects'),('exams',exams,'exam','Exam preparation'),('areas',areas,'area','Wiltshire areas')]:
+    for item in items:
+        path=destinations[item['slug']][0]
+        name=item['name']
+        area=name+', Wiltshire' if kind=='area' else 'Wiltshire'
+        service_name='Online tutoring in '+name if kind=='area' else 'Online '+name+' tuition'
+        render('detail.html',path,'','',kind,crumbs=[('Home','/'),(label,'/'+group+'.html'),(name,path)],
+               service=(service_name,item.get('subtitle','Live online tutoring'),area),item=item,detail_type=group)
 
 render('blog-list.html','/blog.html','Tutoring Blog Wiltshire | GCSE Maths, Physics & Study Advice','Expert study advice for Wiltshire students and families: GCSE Maths revision, Physics tutoring, entrance exams and A-Level Maths support.','blog',crumbs=[('Home','/'),('Blog','/blog.html')])
+render('check.html','/gcse-maths-check.html','Free GCSE Maths Skills Check | 10 Questions with Worked Answers','Try ten GCSE Maths questions on number, algebra, ratio and geometry. Get a personal revision list and worked solutions without signing up.','check',crumbs=[('Home','/'),('Maths','/subjects/maths.html'),('GCSE Maths skills check','/gcse-maths-check.html')],questions=load('check'))
 for p in posts:
     path=f"/blog/{p['slug']}.html"
     render('blog-article.html',path,p['title']+' | Wiltshire Tutoring',p['excerpt'], 'article',crumbs=[('Home','/'),('Blog','/blog.html'),(p['title'],path)],article=p,post=p,related=[x for x in posts if x['slug']!=p['slug']][:3])
@@ -112,7 +143,7 @@ for p in posts:
 render('safeguarding.html','/safeguarding.html','Safeguarding & Child Protection | Wiltshire Tutoring','Our safeguarding and child protection approach for online tutoring, Designated Safeguarding Lead Jesse, and safeguarding@nwttutoring.com.','safeguarding',crumbs=[('Home','/'),('Safeguarding','/safeguarding.html')])
 privacy_sections=[
 {'heading':'1. Who we are','paragraphs':['Wiltshire Tutoring is a branch of North Wales Tutoring Group. For enquiries related to this website, contact wiltshire@nwttutoring.com. We provide online tutoring enquiry, matching and lesson administration services.']},
-{'heading':'2. Information we collect','paragraphs':['When you submit an enquiry, we collect your name, email address, phone number and the message you send. You may also choose to provide learning stage, subject, exam board, availability and other relevant information. Please avoid including unnecessary sensitive personal information in your initial message.','Technical information such as IP addresses and browser details may be processed by our hosting, content-delivery providers or form service as part of providing and securing the website.']},
+{'heading':'2. Information we collect','paragraphs':['When you submit an enquiry, we collect your name, email address, phone number if provided, enquiry page and the message you send. You may also choose to provide learning stage, subject, exam board, availability and other relevant information. Please avoid including unnecessary sensitive personal information in your initial message.','Technical information such as IP addresses and browser details may be processed by our hosting, content-delivery providers or form service as part of providing and securing the website.']},
 {'heading':'3. Why we use the information','paragraphs':['We use enquiry details to respond to your request, discuss tutoring, identify a suitable tutor, manage lessons where you book and maintain appropriate records. We may need to process data to take steps before entering a service agreement, to meet legal duties, or for legitimate operational interests such as service administration and security.','We do not add you to marketing emails merely because you send a tutoring enquiry.']},
 {'heading':'4. Forms and third-party processors','paragraphs':['Our enquiry forms use Web3Forms to relay submissions to our email. Web3Forms states its processing servers are in the United States, so personal information submitted through the form may be transmitted internationally. We also load SweetAlert scripts from external providers; Bootstrap styling and icon assets are hosted by this website.','Where applicable, we assess data-sharing arrangements and any international-transfer safeguards under UK data protection requirements.']},
 {'heading':'5. Sharing and retention','paragraphs':['Relevant enquiry information may be shared with the members of our team or a prospective tutor where needed to assess suitability and provide the requested service. We do not sell your enquiry details.','We retain information for as long as reasonably required for the purpose, the tutoring relationship, safeguarding and legal obligations, then delete or anonymise where appropriate. Retention periods depend on the type of record.']},
@@ -137,8 +168,7 @@ built.remove('/404.html')
 from xml.sax.saxutils import escape
 xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for path in built:
-    priority='1.0' if path=='/' else ('0.9' if path in ('/subjects.html','/exams.html','/areas.html','/contact.html') else '0.7')
-    xml.append(f'<url><loc>{escape(SITE+path)}</loc><changefreq>monthly</changefreq><priority>{priority}</priority></url>')
+    xml.append(f'<url><loc>{escape(SITE+path)}</loc></url>')
 xml.append('</urlset>')
 (ROOT/'sitemap.xml').write_text('\n'.join(xml)+'\n',encoding='utf-8')
 (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://wiltshiretutors.com/sitemap.xml\n',encoding='utf-8')

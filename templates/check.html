@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="inner-hero"><div class="wrap"><div class="kicker">Free practice · 10 questions</div>
+<h1>GCSE Maths skills check</h1>
+<p>Try these original questions on paper without a calculator. Choose an answer or leave a question blank. You’ll get worked solutions and a list of topics to revisit.</p>
+<p>This short check cannot predict a GCSE grade. Your answers stay in this tab and we don’t ask for contact details.</p>
+<a class="go" href="#q1">Start with fractions ↓</a></div></section>
+<div class="wrap block quiz">
+<form id="skills"><noscript>Open the worked answers below to mark your paper by hand.</noscript>
+{% for q in questions %}{% set num=loop.index %}
+<fieldset id="q{{ num }}" data-correct="{{ q[5] }}" data-skill="{{ q[0] }}">
+<legend><small>{{ num }} / 10 · {{ q[0] }}</small>{{ q[1] }}</legend>
+<div class="answers">{% for option in q[2:5] %}<label><input type="radio" name="q{{ num }}" value="{{ loop.index0 }}"> {{ option }}</label>{% endfor %}</div>
+<p class="result"></p>
+<details><summary>Worked answer</summary><p>{{ q[6] }}</p><p><b>Revision tip</b> · {{ q[7] }}</p></details>
+</fieldset>{% endfor %}
+<button class="go" type="submit">Show my revision list →</button>
+<button type="reset" class="btn">Start again</button>
+</form>
+<section id="report" class="match-list" tabindex="-1" hidden><h2></h2><p></p><ul></ul><a class="more" href="#q1">Review all answers ↑</a></section>
+<h2>What to do next</h2><p>Choose one missed topic. Cover the solution, explain the first step aloud and retry it with different numbers. Try a fresh exam question on the same topic a few days later.</p>
+<div class="levels"><a href="/blog/gcse-maths-revision-wiltshire.html">Make a revision plan</a><a href="/subjects/maths.html">Meet our Maths tutors</a><a href="/contact.html?subject=GCSE%20Maths">Ask about a GCSE Maths lesson →</a></div>
+</div>
+<script>
+let checkedOnce=false;
+const quiz=document.querySelector('#skills'), report=document.querySelector('#report');
+const sets=Array.from(quiz.querySelectorAll('fieldset'));
+function clearResults(){
+ report.hidden=true;
+ for(const f of sets){f.querySelector('.result').textContent='';f.querySelector('details').open=false}
+}
+quiz.onreset=clearResults;
+quiz.onchange=()=>{if(!report.hidden)clearResults()};
+quiz.onsubmit=e=>{
+ e.preventDefault();
+ if(!checkedOnce && window.wiltshireAnalyticsStarted && quiz.querySelector(':checked')){
+  window.gtag('event','maths_check_used');
+  checkedOnce=true;
+ }
+ const list=report.querySelector('ul');
+ list.replaceChildren();
+ let score=0;
+ for(const f of sets){
+  const answer=f.querySelector(':checked');
+  const ok=answer?.value===f.dataset.correct;
+  f.querySelector('.result').textContent=ok?'Correct':answer?'Try this one again':'Skipped';
+  f.querySelector('details').open=!ok;
+  if(ok){score++;continue}
+  const li=document.createElement('li'),a=document.createElement('a');
+  a.href='#'+f.id;a.textContent=f.dataset.skill+' · '+f.querySelector('details p:last-child').textContent.split('· ')[1];
+  li.append(a);list.append(li);
+ }
+ report.querySelector('h2').textContent=score+' out of '+sets.length+' correct';
+ report.querySelector('p').textContent=score===sets.length?'Try a timed mixed paper from your exam board next.':'Start with the first topic below. Follow each link to see the working.';
+ report.hidden=false;report.focus();report.scrollIntoView({block:'start'});
+};
+</script>
+{% endblock %}

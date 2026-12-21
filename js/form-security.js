@@ -2730,29 +2730,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
-            /* ===============================================
-               GTM LEAD EVENT: a successful Web3Forms response
-               (requires a GTM custom event tag/trigger).
-            =============================================== */
-
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({
-              event: 'generate_lead',
-              form_name: form.dataset.formName || 'website_form',
-              form_location: form.dataset.formLocation || window.location.pathname
-            });
-
-            // Send the event directly to the Wiltshire GA4 stream after opt-in.
-            // Do not create a duplicate GA4 generate_lead tag for this event in GTM.
+            // Count tutoring enquiries only after Web3Forms accepts the submission.
             if (window.wiltshireAnalyticsStarted && typeof window.gtag === 'function') {
-              window.gtag('event', 'generate_lead', {
+              window.gtag('event', formType === 'careers' ? 'tutor_application' : 'generate_lead', {
                 send_to: 'G-9T69PTSKWE',
                 form_name: form.dataset.formName || 'website_form',
-                form_location: form.dataset.formLocation || window.location.pathname
+                form_location: window.location.pathname
               });
             }
-
-
 
             /* ===============================================
                SUCCESS
