@@ -68,9 +68,10 @@
   const params = new URLSearchParams(window.location.search);
   const tutor = params.get('tutor');
   const subject = params.get('subject');
+  const town = params.get('area');
   if (tutor || subject) document.querySelectorAll('.nwt-secure-form[data-form-type="tutoring"] textarea[name="message"]').forEach(field => {
     const request = tutor ? 'Is ' + tutor + ' available for online tuition' : 'Could you suggest an online tutor';
-    if (!field.value.trim()) field.value = request + (subject ? ' (' + subject + ')' : '') + '? ';
+    if (!field.value.trim()) field.value = request + (subject ? ' (' + subject + ')' : '') + (town ? ' for a pupil in ' + town : '') + '? ';
   });
 
   // Filterable optional directory; each card is one accessible, fully clickable link.

@@ -35,8 +35,9 @@
 {% if staff %}<h2>Meet the tutors</h2>
 <p>Examples from our UK team. We’ll check availability and the exact hourly rate with you.</p>
 {% for t in staff %}<div class="match">{% if not t.photo.startswith('http') %}<img width="58" height="58" alt="" loading="lazy" src="/assets/images/{{ t.photo }}">{% endif %}
-<h3>{{ t.name }}</h3><p>{{ t.description }}</p>
-<a href="/contact.html?tutor={{ t.name|urlencode }}&amp;subject={{ item.name|urlencode }}" class="more">Ask about {{ t.name }} →</a></div>{% endfor %}
+<h3>{{ t.name }}</h3>{% if local and t.level %}<p><strong>{{ t.level }}</strong></p>{% endif %}<p>{{ t.description }}</p>
+{% if item.slug=='swindon' and t.name=='Lucy' %}<p>For a pupil who knows the answer but loses marks in writing, ask Lucy about practising explanations in English or Science.</p>{% elif item.slug=='swindon' and t.name=='Martin' %}<p>If a pupil can rearrange a formula in Maths but gets stuck choosing one in Physics, ask Martin about linking Maths and Combined Science.</p>{% endif %}
+<a href="/contact.html?tutor={{ t.name|urlencode }}&amp;{{ "area" if local else "subject" }}={{ item.name|urlencode }}" class="more">Ask about {{ t.name }} →</a></div>{% endfor %}
 {% else %}<h2>Ask for a specialist</h2><p>We check experience with your course before recommending anyone. Include the qualification and the topic you need to cover so we can confirm whether we have a suitable match.</p>{% endif %}
 <a class="more" href="/our-tutors.html">Browse the tutor directory</a>
 </aside></section>
