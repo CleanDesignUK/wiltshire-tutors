@@ -128,3 +128,39 @@ body .cookie-banner{width:max-content;max-width:calc(100% - 24px);background:whi
 #report{margin-top:24px}#report h2{margin-top:0}#report li{margin-bottom:12px}
 @media(max-width:900px){.guide-layout{grid-template-columns:1fr;gap:24px}.study-promo{flex-direction:column;align-items:start}.study-promo,.match-list{padding:22px}}
 @media(max-width:580px){.answers{flex-direction:column}.detail-hero .actions{flex-wrap:wrap}.opening h1{font-size:clamp(41px,11.5vw,59px)}}
+
+
+/* Direct contact. Keep the link clear of active forms and preference controls. */
+body a.whatsapp-float {
+  position: fixed;
+  z-index: 1025;
+  right: max(12px, env(safe-area-inset-right)) !important;
+  bottom: calc(12px + env(safe-area-inset-bottom)) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: auto !important;
+  height: auto !important;
+  min-height: 48px;
+  padding: 10px 16px !important;
+  border-radius: 32px;
+  border: 2px solid white;
+  background: #08734d !important;
+  color: white !important;
+  font-size: 15px !important;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgb(0 45 28 / 22%) !important;
+}
+body a.whatsapp-float span {display:inline; font-size:inherit}
+body a.whatsapp-float:hover, body a.whatsapp-float:focus-visible {background:#005a3c !important}
+body a.whatsapp-float:focus-visible {outline:3px solid #142042;outline-offset:2px}
+body:has(form:focus-within, .swal2-container, .modal.show, .navbar-collapse.show, .site-header.menu-open) a.whatsapp-float,
+body.cookie-open a.whatsapp-float {display:none !important}
+footer.site-footer {padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+@media (max-width:480px) {
+  body a.whatsapp-float {font-size:14px !important;min-height:46px;padding:9px 13px !important}
+}

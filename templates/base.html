@@ -77,7 +77,7 @@
   <script type="application/ld+json">{{ schema|tojson }}</script>
   {% if faq_schema %}<script type="application/ld+json">{{ faq_schema|tojson }}</script>{% endif %}
   <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/wiltshire.css?v=2">
+  <link rel="stylesheet" href="/css/wiltshire.css?v=3">
 </head>
 <body class="page-{{ page_type }}">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -87,7 +87,7 @@
   </main>
   {% include 'components/footer.html' %}
   {% include 'components/cookie.html' %}
-  <a class="whatsapp-float" href="https://wa.me/447480231362?text={{ ('Hello Wiltshire Tutoring, could you help with ' ~ (item.name if guide is defined else 'online') ~ ' tuition?')|urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Live chat with our team on WhatsApp" title="Live chat with our team on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+  <a class="whatsapp-float" href="https://wa.me/447480231362?text={{ ('Hello Wiltshire Tutoring, could you help with ' ~ (item.name if guide is defined else 'online') ~ ' tuition?')|urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with Wiltshire Tutors"><i class="bi bi-whatsapp" aria-hidden="true"></i><span>Chat on WhatsApp</span></a>
   <script defer src="/vendor/bootstrap.bundle.min.js"></script>
   {% set has_form = page_type in ['home','careers','contact','subject','area','exam'] %}
   {% if has_form %}<script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>{% endif %}
