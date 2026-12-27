@@ -5,6 +5,9 @@ The generated .html files can be uploaded directly to Hostinger/public_html.
 """
 from pathlib import Path
 import json, html
+import os
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 ROOT=Path(__file__).resolve().parent
@@ -12,7 +15,18 @@ DATA=ROOT/'data'
 SITE='https://wiltshiretutors.com'
 
 def load(name):return json.loads((DATA/f'{name}.json').read_text(encoding='utf-8'))
-subjects=load('subjects');exams=load('exams');areas=load('areas');all_towns=load('all-towns');extra_subjects=load('extra-subjects');testimonials=load('testimonials');tutors=load('tutors');posts=load('blog-posts')
+subjects=load('subjects');exams=load('exams');areas=load('areas');all_towns=load('all-towns');extra_subjects=load('extra-subjects');testimonials=load('testimonials');tutors=load('tutors');original_posts=load('blog-posts')
+# Only publication-ready articles due by the current UK calendar day are built.
+# Future entries must never appear in the blog listing, related links or sitemap.
+# BLOG_AS_OF is a deterministic local/CI test override (YYYY-MM-DD).
+BLOG_AS_OF = date.fromisoformat(os.environ.get('BLOG_AS_OF') or datetime.now(ZoneInfo('Europe/London')).date().isoformat())
+all_blog_posts = original_posts + load('scheduled-blog-posts')
+if len(set(p['slug'] for p in all_blog_posts)) != len(all_blog_posts):
+    raise ValueError('Duplicate blog slug')
+posts = sorted([p for p in all_blog_posts if p['date'] <= BLOG_AS_OF.isoformat()],
+               key=lambda p: (p['date'],p['slug']), reverse=True)
+for p in posts:
+    p['date_display'] = datetime.strptime(p['date'], '%Y-%m-%d').strftime('%-d %B %Y')
 # Homepage tutor cards are selected from the same curated directory list.
 featured_tutor_names=['Jake','Lucy','Usman','Wahida','Andy','Mandy','May','Madeleine','Jordan','Thomas']
 featured_tutors=[next((t for t in tutors if t['name']==name), None) for name in featured_tutor_names]
@@ -138,7 +152,7 @@ render('blog-list.html','/blog.html','Tutoring Blog Wiltshire | GCSE Maths, Phys
 render('check.html','/gcse-maths-check.html','Free GCSE Maths Skills Check | 10 Questions with Worked Answers','Try ten GCSE Maths questions on number, algebra, ratio and geometry. Get a personal revision list and worked solutions without signing up.','check',crumbs=[('Home','/'),('Maths','/subjects/maths.html'),('GCSE Maths skills check','/gcse-maths-check.html')],questions=load('check'))
 for p in posts:
     path=f"/blog/{p['slug']}.html"
-    render('blog-article.html',path,p['title']+' | Wiltshire Tutoring',p['excerpt'], 'article',crumbs=[('Home','/'),('Blog','/blog.html'),(p['title'],path)],article=p,post=p,related=[x for x in posts if x['slug']!=p['slug']][:3])
+    render('blog-article.html',path,p['title']+' | Wiltshire Tutoring',p['excerpt'], 'article',crumbs=[('Home','/'),('Blog','/blog.html'),(p['title'],path)],article=p,post=p,faqs=p.get('faqs', []),related=[x for x in posts if x['slug']!=p['slug']][:3])
 
 render('safeguarding.html','/safeguarding.html','Safeguarding & Child Protection | Wiltshire Tutoring','Our safeguarding and child protection approach for online tutoring, Designated Safeguarding Lead Jesse, and safeguarding@nwttutoring.com.','safeguarding',crumbs=[('Home','/'),('Safeguarding','/safeguarding.html')])
 privacy_sections=[

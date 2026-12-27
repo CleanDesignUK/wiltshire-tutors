@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # 08:15 UTC on Monday, Wednesday and Friday (UK time: 08:15 GMT / 09:15 BST).
+  # Publishes only already-written, dated posts; it never invents content.
+  schedule:
+    - cron: '15 8 * * 1,3,5'
 
 permissions:
   contents: read

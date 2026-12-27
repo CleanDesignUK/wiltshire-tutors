@@ -164,3 +164,16 @@ footer.site-footer {padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 @media (max-width:480px) {
   body a.whatsapp-float {font-size:14px !important;min-height:46px;padding:9px 13px !important}
 }
+
+/* Clear, readable answer-first blog content, with restrained contextual links. */
+.article-answer{margin:0 0 2rem;padding:1.4rem 1.6rem;border-radius:15px;background:#f6f2fb;border-left:4px solid var(--pink,#fd46c1)}
+.article-answer p{margin-bottom:0;color:#302547;font-size:1.03rem;line-height:1.8}
+.article-answer .article-answer-label{font-size:.72rem;color:#7a3d73;font-weight:850;letter-spacing:.09em;margin-bottom:.4rem}
+.article-questions h3{font-size:1.14rem;margin:1.5rem 0 .4rem}
+.article-useful-links,.article-sources{margin-top:2.2rem;padding-top:1rem;border-top:1px solid #e8e3ed}
+.article-useful-links h2,.article-sources h2{font-size:1.4rem;margin:.4rem 0 1rem}
+.article-useful-links ul,.article-sources ul{padding-left:1.4rem}
+.article-useful-links li,.article-sources li{margin-bottom:.5rem}
+.article-useful-links a,.article-sources a{color:var(--navy,#261944);text-decoration:underline;text-decoration-color:var(--pink,#fd46c1);text-underline-offset:4px}
+.article-sources{font-size:.85rem}
+.blog-index-grid{align-items:stretch}
