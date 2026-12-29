@@ -670,7 +670,7 @@ document.addEventListener('DOMContentLoaded', function () {
       )
 
       .replace(
-        /southamptonshire\s+tutoring/gi,
+        /northamptonshire\s+tutoring/gi,
         ' '
       )
 
@@ -914,15 +914,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
       /\bks4\b/i,
 
-      /\bgcse\b/i,
+      /\bi?gcses?\b/i,
 
-      /\ba[- ]?level\b/i,
+      /\bas?[- ]?levels?\b/i,
 
       /\bsats\b/i,
 
-      /\b11\+\b/i,
-
-      /\b13\+\b/i,
+      // A plus sign followed by whitespace is not a word boundary.
+      /\b(?:11|13)\s*(?:\+(?![\d+]|\s*years?\b)|[- ]?plus\b)/i,
+      /\b(?:eleven|thirteen)[- ]plus\b/i,
+      /\b(?:ks5|y(?:[1-9]|1[0-3]))\b/i,
+      /\b(?:entrance (?:test|assessment)|verbal reasoning|non[- ]verbal reasoning)\b/i,
 
       /\bucat\b/i,
 
